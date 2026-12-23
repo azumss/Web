@@ -1,21 +1,69 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SafeCircle: support and reporting</title>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f6f6;--card:#fff;--ink:#13262f;--brand:#0f5c63;--on:#fff;--alert:#b3261e;--line:#c9d6d8;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1a1f;--card:#16262c;--ink:#e4eef0;--brand:#6cc5c9;--on:#08272a;--alert:#ff8a80;--line:#30464d;color-scheme:dark}}
-body{margin:0;font:16px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-header,main{max-width:760px;margin:auto;padding:14px}h1{margin:0;font-size:1.6rem}
-.sos{border-left:6px solid var(--alert);padding-left:12px;margin:10px 0;font-weight:700}
-.sos a{color:var(--alert);margin-right:14px;font-size:1.3rem}
-nav{display:flex;flex-wrap:wrap;gap:6px}
-button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:6px;padding:8px 12px;background:var(--card)}
-button{cursor:pointer}button.go,nav button[aria-current]{background:var(--brand);color:var(--on)}
-form{display:grid;gap:8px;margin:12px 0 24px}textarea{min-height:90px}
-article{border-bottom:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
-#msg{color:var(--alert);min-height:1.5em}label.c{display:flex;gap:8px;align-items:center}
-</style></head><body>
-<header><h1>SafeCircle</h1><p class="sos">In danger now? Call <a href="tel:15">15</a><a href="tel:1122">1122</a><a href="tel:1043">1043</a></p><nav id="nav"></nav><p id="msg" role="status"></p></header>
-<main id="view"></main>
+:root{--bg:#f6f3fb;--card:#fff;--ink:#22163a;--mute:#655a7c;--brand:#6a2c91;--brand2:#0b7a75;--on:#fff;--alert:#c4224f;--line:#e2daf0;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#140f1f;--card:#1f1830;--ink:#f0eafa;--mute:#b4a9cb;--brand:#c59bf0;--brand2:#5fd0c8;--on:#1b0f2b;--alert:#ff86a5;--line:#372c4f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap,main{max-width:960px;margin:auto;padding:0 18px}
+.sos{background:var(--alert);color:var(--on);font-weight:600;padding:8px 0}
+.sos a{color:inherit;margin-left:16px;font-weight:800}
+.hero{background:linear-gradient(130deg,#47196b,#0b6b70);color:#fff;padding:44px 0 56px}
+.hero h1{margin:0;font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.1;letter-spacing:-.02em}
+.hero p{max-width:52ch;margin:12px 0 0;font-size:1.1rem}
+nav{position:sticky;top:8px;z-index:2;display:flex;gap:4px;overflow-x:auto;margin-top:-26px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px #2d105022}
+nav button{border:0;white-space:nowrap}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+button{cursor:pointer;font-weight:600;margin:4px 4px 0 0}
+button:hover{border-color:var(--brand);color:var(--brand)}
+button.go,nav button[aria-current]{background:var(--brand);color:var(--on)}
+button:disabled{opacity:.6}
+:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+#msg{margin:14px 0;font-weight:600;color:var(--alert)}
+#msg:empty{display:none}
+#view{padding:8px 0}
+h2{font-size:1.7rem;margin:22px 0 12px}
+h3{margin:28px 0 10px;color:var(--brand2)}
+form{display:grid;gap:12px;padding:22px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:16px;margin:14px 0}
+form button{justify-self:start}
+textarea{min-height:120px;resize:vertical}
+article{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brand2);border-radius:12px;padding:16px 18px;margin:10px 0;overflow-wrap:anywhere}
+article b{font-size:1.08rem}
+a{color:var(--brand)}
+small{color:var(--mute)}
+label.c{display:flex;gap:10px;align-items:center}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+.info h4{margin:0 0 6px}
+.info p{margin:0;color:var(--mute)}
+footer{padding:28px 0;color:var(--mute);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="sos"><div class="wrap">In danger now? Call<a href="tel:15">Police 15</a><a href="tel:1122">Rescue 1122</a><a href="tel:1043">Women 1043</a></div></div>
+<header class="hero"><div class="wrap">
+  <h1>SafeCircle</h1>
+  <p>Find verified support, record incidents privately and plan for your safety. You choose what moderators can see.</p>
+</div></header>
+<div class="wrap">
+  <nav id="nav" aria-label="Sections"></nav>
+  <p id="msg" role="status"></p>
+</div>
+<main>
+  <div id="view"><p>Loading…</p></div>
+  <section class="info">
+    <div><h4>Your privacy</h4><p>Reports start as private. Share one with moderators only when you are ready, and check the access log to see who opened it.</p></div>
+    <div><h4>Verified information</h4><p>An admin checks each suggested resource before it appears in the directory.</p></div>
+    <div><h4>Community help</h4><p>Moderators review every request before others can read it. Leave out names and exact addresses.</p></div>
+  </section>
+  <footer>Group 5 coursework demo. This site does not send alerts or contact emergency services.</footer>
+</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script><script src="app.js"></script></body></html>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
